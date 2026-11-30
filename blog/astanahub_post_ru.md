@@ -141,7 +141,7 @@ handle.remove()
 
 ## Код и полная статья
 
-Весь код, конфиги, метки, метрики, оба плана предрегистрации и полная статья (14 страниц, на английском) лежат в репозитории **github.com/maysadly/ai_safety_research**. Каждое число из этого поста можно воспроизвести оттуда.
+Весь код, конфиги, метки, метрики, оба плана предрегистрации и полная статья (14 страниц, на английском) лежат в репозитории [github.com/maysadly/ai_safety_research](https://github.com/maysadly/ai_safety_research). Каждое число из этого поста можно воспроизвести оттуда.
 
 Авторы: Данат Бакжанов, Еркин Маратулы, Касымжомарт Бекетов, Тлеухан Махмутов (QAIRU, магистратура AI+X).
 
@@ -149,8 +149,8 @@ handle.remove()
 
 ### Литература
 
-1. N. Sofroniew et al. *Emotion concepts and their function in a large language model.* Transformer Circuits Thread, Anthropic, 2026. transformer-circuits.pub/2026/emotions
-2. A. Arditi et al. *Refusal in language models is mediated by a single direction.* NeurIPS 2024. arXiv:2406.11717
-3. A. Korznikov et al. *The rogue scalpel: Activation steering compromises LLM safety.* arXiv:2509.22067, 2025
-4. P. Chao et al. *JailbreakBench: An open robustness benchmark for jailbreaking large language models.* NeurIPS Datasets and Benchmarks, 2024. arXiv:2404.01318
-5. M. Mazeika et al. *HarmBench: A standardized evaluation framework for automated red teaming and robust refusal.* ICML 2024
+1. N. Sofroniew et al. *Emotion concepts and their function in a large language model.* Transformer Circuits Thread, Anthropic, 2026. [transformer-circuits.pub/2026/emotions](https://transformer-circuits.pub/2026/emotions/index.html)
+2. A. Arditi et al. *Refusal in language models is mediated by a single direction.* NeurIPS 2024. [arXiv:2406.11717](https://arxiv.org/abs/2406.11717)
+3. A. Korznikov et al. *The rogue scalpel: Activation steering compromises LLM safety.* [arXiv:2509.22067](https://arxiv.org/abs/2509.22067), 2025
+4. P. Chao et al. *JailbreakBench: An open robustness benchmark for jailbreaking large language models.* NeurIPS Datasets and Benchmarks, 2024. [arXiv:2404.01318](https://arxiv.org/abs/2404.01318)
+5. M. Mazeika et al. *HarmBench: A standardized evaluation framework for automated red teaming and robust refusal.* ICML 2024. [arXiv:2402.04249](https://arxiv.org/abs/2402.04249)
