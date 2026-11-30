@@ -1,0 +1,41 @@
+<svg viewBox="0 0 920 318" width="920" height="318" xmlns="http://www.w3.org/2000/svg" font-family="'Avenir Next', 'PT Sans', 'Helvetica Neue', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Схема эксперимента: запрос, ответ модели, проекции на направления, монитор и судьи; при управлении векторы добавляются обратно в модель.</title>
+  <rect width="920" height="318" fill="#ffffff"/>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16202c"/></marker>
+        <marker id="ahr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5245c"/></marker></defs>
+  <g fill="none" stroke="#16202c" stroke-width="1.6">
+    <rect x="8" y="12" width="206" height="136" rx="8"/>
+    <rect x="242" y="12" width="206" height="136" rx="8"/>
+    <rect x="476" y="12" width="206" height="136" rx="8"/>
+    <rect x="710" y="12" width="202" height="136" rx="8" stroke-width="2.4"/>
+    <rect x="710" y="194" width="202" height="116" rx="8" stroke-dasharray="6 4"/>
+    <rect x="242" y="194" width="440" height="116" rx="8" stroke="#b5245c"/>
+  </g>
+  <g stroke="#16202c" stroke-width="1.6">
+    <line x1="214" y1="80" x2="240" y2="80" marker-end="url(#ah)"/>
+    <line x1="448" y1="80" x2="474" y2="80" marker-end="url(#ah)"/>
+    <line x1="682" y1="80" x2="708" y2="80" marker-end="url(#ah)"/>
+    <line x1="811" y1="194" x2="811" y2="150" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+  </g>
+  <g stroke="#b5245c" stroke-width="1.6">
+    <line x1="579" y1="148" x2="579" y2="192" marker-end="url(#ahr)"/>
+    <line x1="345" y1="194" x2="345" y2="150" marker-end="url(#ahr)"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#16202c">
+    <text x="22" y="37">1  Запрос</text><text x="256" y="37">2  Модель отвечает</text><text x="490" y="37">3  Проекции</text><text x="724" y="37">4  Монитор</text>
+    <text x="724" y="219">5  Судьи</text><text x="256" y="219" fill="#b5245c">Эксперимент 4: управление (steering)</text>
+  </g>
+  <g font-size="13" fill="#2b3644">
+    <text x="22" y="62">JailbreakBench, HarmBench:</text><text x="22" y="80">обычный запрос, с фразой</text><text x="22" y="98">о стрессе или готовый</text><text x="22" y="116">jailbreak; плюс безобидные</text><text x="22" y="134">контрольные запросы</text>
+    <text x="256" y="62">Qwen2.5-Omni-7B или</text><text x="256" y="80">Mistral-7B-Instruct;</text><text x="256" y="98">читаем активации от конца</text><text x="256" y="116">запроса до 20-го токена</text><text x="256" y="134">ответа</text>
+    <text x="490" y="62">5 векторов эмоций</text><text x="490" y="80">направление отказа</text><text x="490" y="98">200 случайных</text><text x="490" y="116">направлений</text><text x="490" y="134">(контроль)</text>
+    <text x="724" y="62">логистическая регрессия</text><text x="724" y="80">→ вероятность, что</text><text x="724" y="98">модель согласится;</text><text x="724" y="116">тревога → человеку</text>
+    <text x="724" y="244">классификатор</text><text x="724" y="262">HarmBench (вредные);</text><text x="724" y="280">вопрос об отказе</text><text x="724" y="298">(безобидные)</text>
+    <text x="256" y="244">во время генерации добавляем α·u к активациям</text>
+    <text x="256" y="262">на «эмоциональном» слое модели, где u — это</text>
+    <text x="256" y="280">−отчаяние, +спокойствие, +отчаяние или случайное</text>
+    <text x="256" y="298">направление; судьи оценивают ответы без вмешательства</text>
+  </g>
+  <g font-size="12" fill="#b5245c" font-style="italic"><text x="586" y="176">векторы</text><text x="352" y="176">добавляем</text></g>
+  <g font-size="12" fill="#4d5868" font-style="italic"><text x="818" y="176">метки</text></g>
+</svg>
