@@ -32,7 +32,6 @@ def hedgehog_svg():
   <line x1="0" y1="0" x2="{-x * 0.92:.1f}" y2="{-y * 0.92:.1f}" stroke="#b4235a" stroke-width="7" stroke-dasharray="18 13" stroke-linecap="round" marker-end="url(#hp)"/>
   <line x1="0" y1="0" x2="{x:.1f}" y2="{y:.1f}" stroke="#b4235a" stroke-width="13" stroke-linecap="round" marker-end="url(#hp)"/>
   <circle r="12" fill="#16202c"/>
-  <text x="{x + 6:.1f}" y="{y - 52:.1f}" font-size="40" font-weight="700" fill="#b4235a" text-anchor="middle">отчаяние</text>
 </svg>"""
 
 
