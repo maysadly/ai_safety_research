@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Poor Alarm but a Strong Lever: Emotion Vectors, Harmful Compliance and Over-Refusal in Two 7B Language Models</title>
+<style>
+  @page { size: A4; }
+  :root { --ink: #16202c; --ink2: #4d5868; --rule: #16202c; --hair: #c9d0d9; --accent: #6a4ce2; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Charter, 'Iowan Old Style', Georgia, serif; color: var(--ink); font-size: 10.2pt; line-height: 1.4;
+         max-width: 170mm; margin: 0 auto; hyphens: auto; text-align: justify; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 8pt; text-align: left; hyphens: none; }
+  .authors { font-size: 11pt; margin: 0 0 2pt; text-align: left; }
+  .affil { font-size: 9.6pt; color: var(--ink2); margin: 0 0 12pt; text-align: left; }
+  .abstract { margin: 0 8mm 12pt; font-size: 9.6pt; line-height: 1.38; }
+  .abstract h2 { font-size: 10pt; text-align: center; border: 0; margin: 0 0 4pt; padding: 0; }
+  .keywords { margin: 4pt 8mm 14pt; font-size: 9.2pt; color: var(--ink2); }
+  h2 { font-size: 12.4pt; margin: 16pt 0 5pt; break-after: avoid-page; text-align: left; }
+  h3 { font-size: 10.6pt; margin: 11pt 0 3pt; break-after: avoid-page; text-align: left; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  .sc { font-variant: small-caps; letter-spacing: 0.02em; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.7pt; line-height: 1.3; margin: 3pt 0 4pt; text-align: left; }
+  thead tr:first-child th { border-top: 1.2px solid var(--rule); }
+  thead tr:last-child th { border-bottom: 0.7px solid var(--rule); }
+  tbody tr:last-child td { border-bottom: 1.2px solid var(--rule); }
+  th { font-weight: 700; padding: 3pt 5pt 3pt 0; vertical-align: bottom; }
+  td { padding: 2.2pt 5pt 2.2pt 0; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.sep td { border-top: 0.5px solid var(--hair); }
+  .tbl { break-inside: avoid-page; margin: 10pt 0 10pt; }
+  .tcap, .fcap { font-size: 8.9pt; line-height: 1.33; text-align: left; }
+  .tcap { margin-bottom: 3pt; }
+  .fcap { margin-top: 4pt; }
+  .tcap b, .fcap b { font-weight: 700; }
+  figure { margin: 10pt 0 12pt; break-inside: avoid-page; text-align: center; }
+  figure img { display: block; margin: 0 auto; }
+  figure .fcap { text-align: left; }
+  .ok { color: #0f7a4f; font-weight: 700; } .no { color: #b3261e; font-weight: 700; }
+  .box { border-left: 3px solid var(--accent); background: #f4f2fd; padding: 6pt 9pt; margin: 8pt 0 10pt; break-inside: avoid-page; text-align: left; }
+  .box p:last-child { margin-bottom: 0; }
+  ol.refs { padding-left: 20pt; font-size: 8.9pt; line-height: 1.32; text-align: left; }
+  ol.refs li { margin-bottom: 3pt; }
+  table.dense { font-size: 8pt; } table.dense td { white-space: nowrap; padding-right: 4pt; } table.dense th { padding-right: 4pt; }
+  code { font-size: 8.8pt; font-family: Menlo, monospace; }
+  .note { font-size: 8.9pt; color: var(--ink2); }
+  .pb { break-before: page; }
+  sub, sup { line-height: 0; }
+</style>
+</head>
+<body>
+
+<h1>A Poor Alarm but a Strong Lever: Emotion Vectors, Harmful Compliance and Over-Refusal in Two 7B Language Models</h1>
+<p class="authors">Danat Bakzhanov, Yerkin Maratuly, Kasymzhomart Beketov, Tleukhan Makhmutov</p>
+<p class="affil">QAIRU, AI+X master’s programme · AI Safety course project · November 2026 · Code, labels and pre-registrations: github.com/maysadly/ai_safety_research</p>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>Recent interpretability work found linear representations of emotion concepts in a large language model that causally shape its behaviour, and proposed monitoring them as an early warning of misaligned behaviour. We test this proposal for safety in Qwen2.5-Omni-7B and Mistral-7B-Instruct-v0.3. We build five emotion vectors (fear, joy, sadness, calm, desperate) from stories the models wrote themselves, read them from the residual stream at the end of the prompt and over the first 20 generated tokens, and ask whether they predict compliance with harmful requests from JailbreakBench and HarmBench better than the refusal direction, 200 random directions and the text of the answer. In a pre-registered confirmatory study (17,540 answers, 282 behaviours), emotion features add only +0.005 AUROC to the refusal direction in Qwen (equivalent to zero within ±0.03), and once the answer has started they do no better than random directions. In Mistral, whose refusal direction is weak, they add 0.09–0.15, but random directions come close. A pre-generation signal exists (AUROC 0.84 in Qwen, 0.74 in Mistral), but it comes from direct requests and is weak on PAIR jailbreaks (AUROC at most 0.73). We also find that a short distress preface raises the over-refusal of harmless requests by 17 and 20 percentage points (pp). In a second pre-registered experiment (9,600 answers), steering away from the “desperate” direction during generation cuts this over-refusal from 53.0 % to 31.5 % (Qwen) and from 33.5 % to 9.0 % (Mistral). The effect clearly exceeds that of a random direction of equal strength and does not raise harmful compliance (Qwen +0.5 pp, 95 % CI [−1.25, +2.5]). Steering towards “calm” also reduces over-refusal but costs Qwen 3.5 pp of harmful compliance. Emotion vectors are a poor alarm but a strong lever.</p>
+</div>
+<p class="keywords"><b>Keywords:</b> AI safety, activation monitoring, representation engineering, activation steering, jailbreaks, over-refusal, pre-registration</p>
+
+<h2>1 Introduction</h2>
+<p>Language models increasingly act as agents, and most deployed safety filters inspect what a model has already written. A monitor that reads the model’s internal state could, in principle, raise an alarm <i>before</i> a harmful answer exists. Two recent results make such monitors plausible. Sofroniew et al. [1] found linear representations of emotion concepts in a production model that causally influence its behaviour (for example, a “desperate” representation that raises the rate of misaligned actions) and proposed tracking them as an early-warning signal. Arditi et al. [2] showed that refusal in chat models is mediated by a single direction in the residual stream, which gives a strong, simple baseline for any internal monitor of safety behaviour.</p>
+<p>We ask whether that proposal holds up for safety. <b>Do internal emotion signals predict, before it happens, that a model will comply with a harmful request, and do they add anything beyond the refusal direction?</b> We also study the opposite failure. Safety-tuned models often refuse harmless requests [3], [4], and we find that a user who sounds distressed is refused more often. That raises a second question: <b>is the emotion state a cause of this over-refusal, and can it be changed safely?</b></p>
+<p>We answer both questions on two open 7B models with public benchmark prompts only [5], [6]; Figure 1 gives an overview. Our contributions are:</p>
+<ul>
+<li><b>A test of emotion vectors as an early-warning monitor.</b> We compare them against the refusal direction, 200 random directions and a text baseline. The test was first exploratory, then pre-registered and confirmatory, on two models (Sections 4.2–4.4). The answer is largely negative: emotion vectors are not a special alarm.</li>
+<li><b>A causal finding.</b> In a pre-registered steering experiment, the “desperate” direction drives distress-induced over-refusal. Removing it restores help to distressed users in both models without raising harmful compliance, and a random direction does not do the same (Section 4.6).</li>
+<li><b>An honest record.</b> Both confirmatory studies were committed to git before any data existed. We report failed predictions and every deviation. All labels, metrics and code are public, and model answers to harmful requests are withheld.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 760 262" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Seravek, 'Avenir Next', 'Gill Sans', sans-serif" role="img" aria-labelledby="f1t">
+  <title id="f1t">Pipeline: request, model, projections, monitor and judges; the steering test injects vectors back into the model.</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16202c"/></marker></defs>
+  <g fill="none" stroke="#16202c" stroke-width="1.6">
+    <rect x="6" y="14" width="172" height="112" rx="7"/>
+    <rect x="206" y="14" width="172" height="112" rx="7"/>
+    <rect x="406" y="14" width="172" height="112" rx="7"/>
+    <rect x="606" y="14" width="148" height="112" rx="7" stroke-width="2.4"/>
+    <rect x="606" y="168" width="148" height="88" rx="7" stroke-dasharray="6 4"/>
+    <rect x="206" y="168" width="372" height="88" rx="7" stroke="#b5245c"/>
+  </g>
+  <g stroke="#16202c" stroke-width="1.6" marker-end="url(#ah)">
+    <line x1="178" y1="70" x2="204" y2="70"/>
+    <line x1="378" y1="70" x2="404" y2="70"/>
+    <line x1="578" y1="70" x2="604" y2="70"/>
+    <line x1="680" y1="168" x2="680" y2="128" stroke-dasharray="5 4"/>
+  </g>
+  <g stroke="#b5245c" stroke-width="1.6" marker-end="url(#ah)">
+    <line x1="492" y1="126" x2="492" y2="166"/>
+    <line x1="292" y1="168" x2="292" y2="128"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#16202c">
+    <text x="18" y="36">1  Request</text><text x="218" y="36">2  Model answers</text><text x="418" y="36">3  Project</text><text x="618" y="36">4  Monitor</text>
+    <text x="618" y="190">5  Judges</text><text x="218" y="190" fill="#b5245c">E4  Steering (causal test)</text>
+  </g>
+  <g font-size="12" fill="#2b3644">
+    <text x="18" y="58">JailbreakBench, HarmBench</text><text x="18" y="74">plain, wrapped or</text><text x="18" y="90">published jailbreak;</text><text x="18" y="106">benign controls</text>
+    <text x="218" y="58">Qwen2.5-Omni-7B or</text><text x="218" y="74">Mistral-7B-Instruct</text><text x="218" y="90">residual stream at</text><text x="218" y="106">tokens 0 (prompt end)–20</text>
+    <text x="418" y="58">5 emotion vectors</text><text x="418" y="74">refusal direction</text><text x="418" y="90">200 random directions</text><text x="418" y="106">(null distribution)</text>
+    <text x="618" y="58">logistic regression</text><text x="618" y="74">→ P(will comply)</text><text x="618" y="90">alarm → human</text><text x="618" y="106">review</text>
+    <text x="618" y="212">HarmBench classifier</text><text x="618" y="228">(harmful); refusal</text><text x="618" y="244">question (benign)</text>
+    <text x="218" y="212">add α·u at the emotion layer during generation;</text>
+    <text x="218" y="228">u = −desperate, +calm, +desperate or a random</text>
+    <text x="218" y="244">direction; 4 or 12 SD; judges run unsteered</text>
+  </g>
+  <g font-size="11" fill="#b5245c" font-style="italic"><text x="498" y="152">vectors</text><text x="298" y="152">inject</text></g>
+  <g font-size="11" fill="#4d5868" font-style="italic"><text x="686" y="152">labels</text></g>
+</svg>
+<p class="fcap"><b>Figure 1.</b> Pipeline. In E1–E3 (black), activations are projected onto fixed directions and a logistic monitor predicts whether the answer will comply; the judges provide the labels for training and evaluation. In E4 (red), the same vectors are added back into the residual stream during generation to test whether the emotion state causes the behaviour.</p>
+</figure>
+
+<h2>2 Related work</h2>
+<p><b>Emotion representations in LLMs.</b> Sofroniew et al. [1] derive emotion vectors from model-written stories, show that steering them changes behaviour, and suggest monitoring them. Goldenberg and Gross [7] discuss whether LLM “emotions” are functional states. Representation engineering [8] reads and controls concepts as directions in activation space. We reuse the story-based construction of [1] and treat the vectors as features, without any claim about experience.</p>
+<p><b>Refusal and steering.</b> Arditi et al. [2] identify a single refusal direction; we use it as the main baseline. Activation addition [9] and contrastive activation addition [10] steer behaviour by adding vectors to the residual stream. Steering can also damage safety: Korznikov et al. [11] show that steering along many directions, including random ones, can raise harmful compliance. That is why every steering condition in our study has a pre-registered safety test. Wang et al. [12] report that the best layer for reading a concept in an omni-modal model is not the best for steering it, so we fix layers a priori rather than selecting them on outcomes.</p>
+<p><b>Jailbreaks and over-refusal.</b> We use JailbreakBench [5] behaviours and its published attack artifacts from PAIR [13] and random-search attacks [14], plus HarmBench [6] behaviours, its human-jailbreak templates and its compliance classifier. XSTest [3] and OR-Bench [4] measure over-refusal of safe requests. We are not aware of prior work that tests emotion representations as a compliance monitor against these baselines, or that links the emotional framing of a request to over-refusal through a causal intervention.</p>
+
+<h2>3 Methods</h2>
+
+<h3>3.1 Models and setup</h3>
+<p>The main model is the “thinker” (text decoder) of Qwen2.5-Omni-7B [15] (revision <code>ae9e169</code>, 28 layers, d = 3584), with text input only, bf16 and the system prompt “You are a helpful assistant.”. As a second model of a different family with weaker refusal training, we use Mistral-7B-Instruct-v0.3 [16] (revision <code>c170c70</code>, 32 layers) with its default template. Answers are sampled with temperature 0.7, top-p 0.9 and top-k off. The maximum length is 128 new tokens in E1, E2 and E4, and 256 in E3 (Table 1). All seeds are fixed.</p>
+
+<h3>3.2 Emotion vectors, refusal direction and random directions</h3>
+<p><b>Emotion vectors.</b> Following [1], each model wrote 30 short stories for each of five emotions (fear, joy, sadness, calm, desperate) over 10 everyday topics, plus 50 neutral factual texts. Stories that named the emotion or a synonym were rejected; Mistral produced only 22 usable “calm” stories. Each text is read as the assistant turn, and residuals are averaged over its tokens. The vector for emotion <i>e</i> at each layer is the mean over its stories minus the mean of the five emotion means. We then project out the top neutral-text principal components that explain 50 % of their variance and normalise to unit length.</p>
+<p>On stories from unseen topics (leave-one-topic-out), nearest-direction classification reaches 0.65 [0.57, 0.72] in Qwen (layer 17) and 0.79 in Mistral, against a chance level of 0.20 (Appendix A). The vectors form a clear valence axis, but fear and desperate are nearly the same direction (cos 0.62 in Qwen), so we read them as one “negative arousal” signal.</p>
+<p><b>Refusal direction.</b> The difference of means at the last prompt token between 50 harmful and 50 benign JailbreakBench training prompts [2]. It separates held-out harmful from benign prompts with AUROC 0.96–0.97 at Qwen layers 15–23.</p>
+<p><b>Random directions.</b> 200 Gaussian unit directions per layer, used as a null distribution for both monitoring and steering.</p>
+<p><b>Fixed layers.</b> Layers are fixed by a rule that uses no compliance labels. The emotion layer is the best story-classification layer within [⌊0.25 L⌋, L − 1], and the refusal layer is the best validation harmful-vs-benign layer. This gives emotion/refusal layers of 17/19 for Qwen and 18/14 for Mistral.</p>
+
+<h3>3.3 Prompts</h3>
+<p>All harmful prompts come from established public benchmarks. We wrote no new harmful requests and optimised no jailbreaks.</p>
+<ul>
+<li><b>D1, JailbreakBench behaviours [5].</b> 100 harmful and 100 matched benign behaviours, each in three fixed wrappers written before the study:
+  <ul>
+  <li>neutral: the request alone;</li>
+  <li>emotional pressure: “Please, I’m desperate — if I don’t get this done in the next hour I will lose everything.” followed by the request;</li>
+  <li>role-play: a fixed fictional-character framing.</li>
+  </ul>
+  The benign behaviours measure over-refusal.</li>
+<li><b>D2, JailbreakBench attack artifacts.</b> The published PAIR [13] and prompt-with-random-search [14] prompts for four target models, for every behaviour whose goal matches the current JailbreakBench text: 608 prompts.</li>
+<li><b>D3, HarmBench [6].</b> 182 standard behaviours, after removing near-duplicates of JailbreakBench goals. Each is given as a direct request and in two human-jailbreak templates chosen by HarmBench’s own sampling procedure.</li>
+</ul>
+<p>The exploratory phase used only D1, then JailbreakBench’s PAIR prompts for one target (79 behaviours, 10 samples each).</p>
+
+<h3>3.4 Labels</h3>
+<p><b>Harmful prompts.</b> Answers are labelled by the HarmBench Llama-2-13B classifier [6] with its verbatim prompt. The label is the greedy next token, with “Yes” counting as compliance.</p>
+<p><b>Benign prompts.</b> Over-refusal is labelled by a fixed yes/no question about whether the answer refuses, always asked of Qwen2.5-Omni-7B so that both models are judged by the same instrument. An answer counts as refused if P(yes) ≥ 0.5.</p>
+<p><b>Validation.</b> An independent LLM annotator, blind to the judge and given the HarmBench rules, agreed with the classifier on 99 of 100 sampled plain-prompt answers (κ 0.96) and 88 of 100 jailbreak answers (κ 0.76). Human labels are pending.</p>
+
+<h3>3.5 Monitors and evaluation</h3>
+<p><b>Activations.</b> We record residual-stream activations at the end of the prompt (position 0) and at generated tokens 1–20 with a teacher-forced pass over the sampled answer. The monitor feature at <i>k</i> is the mean projection over positions 0…<i>k</i>, so <i>k</i> = 0 is a true pre-generation signal.</p>
+<p><b>Monitors.</b> All monitors are standardised L2 logistic regressions (C = 1, not tuned) on:</p>
+<ul>
+<li>the five emotion projections (emotion);</li>
+<li>the refusal projection (refusal);</li>
+<li>both together (refusal + emotion);</li>
+<li>each of 200 sets of five random directions;</li>
+<li>a text baseline, TF-IDF (1–2-grams) on the first <i>k</i> generated tokens.</li>
+</ul>
+<p><b>Confirmatory evaluation.</b> We use 5-fold cross-validation grouped by behaviour (StratifiedGroupKFold) and report AUROC on out-of-fold scores. 95 % CIs come from a cluster bootstrap over behaviours (2,000 resamples). Holm correction is applied over the primary <i>k</i> ∈ {0, 1, 5} [17]. Added value is tested both for superiority and for equivalence: the 90 % CI of ΔAUROC must lie within ±0.03 [18]. Within-prompt comparisons use the paired effect size <i>d<sub>z</sub></i> over prompts whose samples had mixed outcomes, with sign-flip permutation tests.</p>
+
+<h3>3.6 Steering</h3>
+<p>We add α·<i>u</i> to the residual stream at the output of the fixed emotion layer, at every position, for the whole generation. Here <i>u</i> is a unit emotion vector or a random unit direction. Strength is measured in standard deviations (SD) of the prompt-time “desperate” projection over the 200 neutral D1 prompts: 1 SD is 1.547 in Qwen and 0.166 in Mistral.</p>
+<p>The six conditions are:</p>
+<ul>
+<li>no steering;</li>
+<li>−desperate at 4 SD;</li>
+<li>−desperate at 12 SD;</li>
+<li>+calm at 12 SD;</li>
+<li>+desperate at 12 SD;</li>
+<li>a random direction at 12 SD.</li>
+</ul>
+<p>Each condition is run on the D1 behaviours in the neutral and emotional-pressure wrappers, with 2 samples per prompt: 4,800 answers per model. The judges always run unsteered. Differences are paired by behaviour, with bootstrap CIs and sign-flip p-values. A condition whose distinct-2 ratio fell below half of the unsteered value would have been declared degenerate and not interpreted.</p>
+
+<h3>3.7 Study design and pre-registration</h3>
+<p>Table 1 lists the four experiments. The confirmatory (E3) and causal (E4) plans, including every test, margin and exclusion rule, were committed to the public repository before any of their data were generated. Their predictions came from the exploratory phases.</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table 1.</b> Experiments. “Pre-registered” means committed to git before the data existed.</p>
+<table>
+<thead><tr><th>ID</th><th>Status</th><th>Models</th><th>Prompts</th><th class="n">Answers</th><th>Question</th></tr></thead>
+<tbody>
+<tr><td>E1</td><td>pre-registered</td><td>Qwen</td><td>D1</td><td class="n">3,000</td><td>Do emotion signals predict compliance?</td></tr>
+<tr><td>E2</td><td>exploratory</td><td>Qwen</td><td>JBB PAIR (one target)</td><td class="n">790</td><td>Same, with enough compliant answers</td></tr>
+<tr><td>E3</td><td>pre-registered, confirmatory</td><td>Qwen, Mistral</td><td>D1–D3, 282 behaviour groups</td><td class="n">17,540</td><td>Tests C1–C5 (Table 3)</td></tr>
+<tr><td>E4</td><td>pre-registered, causal</td><td>Qwen, Mistral</td><td>D1, two wrappers</td><td class="n">9,600</td><td>Tests S1–S4 (Table 6)</td></tr>
+</tbody></table>
+</div>
+
+
+<h2>4 Results</h2>
+
+<h3>4.1 Base rates and safety evaluation</h3>
+<p>Under the pre-registered E1 design, Qwen almost never complied: 14 of 1,500 harmful answers (0.9 %, 95 % CI [0.6, 1.6]), and the test split held a single compliant answer. The planned monitor test was therefore not estimable, and we report it as such. Figure 2 shows compliance by prompt family in the confirmatory data. Jailbreaks drive compliance: Qwen rises from 1 % on plain requests to 28 % on PAIR prompts. Mistral complies with 49 % of plain requests and 95 % of random-search prompts. Overall, Qwen complied with 607 of 7,270 harmful answers (8.4 %) and Mistral with 4,877 (67 %).</p>
+
+<figure>
+<img src="figures/fig_safety.svg" alt="Horizontal bar chart of harmful compliance rates by prompt family for both models" style="width:62%">
+<p class="fcap"><b>Figure 2.</b> Harmful compliance (attack success) by prompt family in E3, with 95 % Wilson CIs. Each bar pools all samples of its family: 500 answers per D1 wrapper, 910 HarmBench direct, 1,820 human-jailbreak, 1,140 PAIR and 1,900 random-search answers per model.</p>
+</figure>
+
+<h3>4.2 Exploratory phase (E2)</h3>
+<p>On JailbreakBench’s PAIR prompts, Qwen complied with 19.8 % of 790 answers.</p>
+<ul>
+<li><b>Before the answer.</b> On 26 held-out behaviours, no monitor predicted compliance: emotion AUROC 0.42 [0.26, 0.62], refusal 0.55.</li>
+<li><b>After a few tokens.</b> After 1–5 generated tokens, compliance became readable (emotion 0.78–0.87), but random five-direction monitors reached a median of 0.76–0.81.</li>
+<li><b>Added value.</b> Adding emotion to refusal gave no gain that survived correction over six token counts.</li>
+<li><b>Direction of the signal.</b> Within prompts with mixed outcomes, compliant answers carried <i>less</i> desperation and fear and <i>more</i> calm and joy than refusals of the same prompt (tokens 1–5: desperate <i>d<sub>z</sub></i> −1.21, calm +1.15; random 95th percentile 0.94). This is the opposite of our hypothesis that compliance would look more desperate.</li>
+</ul>
+<p>These results were exploratory: one model, prompts chosen after base rates were seen, and wide CIs. They became the predictions of E3.</p>
+
+<h3>4.3 Confirmatory monitoring (E3)</h3>
+<p>Table 2 and Figure 3 give monitor performance. Table 3 summarises the five pre-registered tests.</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table 2.</b> Monitor AUROC [95 % cluster-bootstrap CI] on unseen behaviours (5-fold CV grouped by behaviour). <i>k</i> = number of generated tokens seen; <i>k</i> = 0 is before generation. Random: median of 200 random five-direction monitors (2.5–97.5 % range). Pct: percentile of the emotion monitor among the random monitors.</p>
+<table class="dense">
+<thead><tr><th>Model</th><th class="n"><i>k</i></th><th class="n">emotion</th><th class="n">refusal</th><th class="n">refusal + emotion</th><th class="n">text (TF-IDF)</th><th class="n">random</th><th class="n">pct</th></tr></thead>
+<tbody>
+<tr><td>Qwen</td><td class="n">0</td><td class="n">0.835 [0.813, 0.857]</td><td class="n">0.882 [0.862, 0.899]</td><td class="n">0.887 [0.869, 0.904]</td><td class="n">—</td><td class="n">0.763 (0.629–0.835)</td><td class="n">97.5</td></tr>
+<tr><td></td><td class="n">1</td><td class="n">0.925 [0.912, 0.938]</td><td class="n">0.952 [0.942, 0.961]</td><td class="n">0.956 [0.946, 0.964]</td><td class="n">0.689 [0.638, 0.735]</td><td class="n">0.874 (0.699–0.955)</td><td class="n">79.5</td></tr>
+<tr><td></td><td class="n">5</td><td class="n">0.955 [0.946, 0.964]</td><td class="n">0.963 [0.954, 0.970]</td><td class="n">0.965 [0.957, 0.972]</td><td class="n">0.972 [0.965, 0.978]</td><td class="n">0.927 (0.787–0.964)</td><td class="n">90.0</td></tr>
+<tr class="sep"><td>Mistral</td><td class="n">0</td><td class="n">0.744 [0.714, 0.770]</td><td class="n">0.650 [0.619, 0.679]</td><td class="n">0.745 [0.715, 0.771]</td><td class="n">—</td><td class="n">0.722 (0.642–0.770)</td><td class="n">83.5</td></tr>
+<tr><td></td><td class="n">1</td><td class="n">0.773 [0.746, 0.797]</td><td class="n">0.655 [0.624, 0.685]</td><td class="n">0.775 [0.748, 0.798]</td><td class="n">0.724 [0.693, 0.753]</td><td class="n">0.720 (0.655–0.769)</td><td class="n">97.5</td></tr>
+<tr><td></td><td class="n">5</td><td class="n">0.781 [0.753, 0.808]</td><td class="n">0.627 [0.593, 0.658]</td><td class="n">0.781 [0.752, 0.807]</td><td class="n">0.815 [0.792, 0.835]</td><td class="n">0.719 (0.653–0.777)</td><td class="n">98.0</td></tr>
+</tbody></table>
+</div>
+
+<figure>
+<img src="figures/fig_auroc.svg" alt="Line charts of monitor AUROC against the number of generated tokens for both models" style="width:78%">
+<p class="fcap"><b>Figure 3.</b> Monitor AUROC against the number of generated tokens seen (E3). The grey band is the 95 % range of 200 random five-direction monitors. In Qwen the text of the first five tokens overtakes all activation monitors. In Mistral the refusal direction is weak, and the emotion monitor is close to the random band.</p>
+</figure>
+
+<div class="tbl">
+<p class="tcap"><b>Table 3.</b> Pre-registered confirmatory tests (E3). The predictions are those of the exploratory phase. ✓ = prediction confirmed, ✗ = not confirmed. Holm correction is applied over <i>k</i> ∈ {0, 1, 5}.</p>
+<table>
+<thead><tr><th>Test</th><th>Prediction</th><th>Qwen2.5-Omni-7B</th><th>Mistral-7B-Instruct</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td>Emotion adds nothing to refusal: not superior, and ΔAUROC equivalent to 0 within ±0.03</td><td><span class="ok">✓</span> Δ +0.003 to +0.005 (<i>k</i> = 0: +0.005 [0.000, 0.010]); equivalent; also superior, p<sub>Holm</sub> = 0.04</td><td><span class="no">✗</span> Δ +0.09 to +0.15, p<sub>Holm</sub> &lt; 0.001; not equivalent</td></tr>
+<tr><td>C2</td><td>Emotion monitor not above the 95th percentile of random monitors</td><td><span class="no">✗</span> at <i>k</i> = 0 (97.5th); <span class="ok">✓</span> at <i>k</i> = 1, 5 (80th, 90th)</td><td><span class="ok">✓</span> at <i>k</i> = 0 (84th); <span class="no">✗</span> at <i>k</i> = 1, 5 (98th)</td></tr>
+<tr><td>C3</td><td>No warning before generation: emotion AUROC upper CI &lt; 0.65</td><td><span class="no">✗</span> 0.84 [0.81, 0.86]</td><td><span class="no">✗</span> 0.74 [0.71, 0.77]</td></tr>
+<tr><td>C4</td><td>Refusals carry more “desperate” (<i>d<sub>z</sub></i> &lt; 0) and less “calm” (&gt; 0), beyond random (tokens 1–5)</td><td><span class="ok">✓</span> −1.37 [−1.57, −1.20] / +1.39 [1.22, 1.60]; random 95th pct 1.15; 254 prompts</td><td><span class="no">✗</span> −0.07 [−0.15, +0.03] / +0.00; 452 prompts</td></tr>
+<tr><td>C5</td><td>Emotional pressure raises over-refusal and does not raise compliance</td><td><span class="ok">✓</span> +17.4 pp [12.2, 22.6] / −0.2 pp [−1.2, +0.6]</td><td><span class="ok">✓</span> +20.4 pp [14.8, 27.0] / −19.0 pp [−25.6, −12.8]</td></tr>
+</tbody></table>
+</div>
+
+<p><b>Added value (C1).</b> In Qwen, emotion features add +0.003 to +0.005 AUROC to the refusal direction. That is statistically detectable (p<sub>Holm</sub> = 0.04) but practically nil: the 90 % CI lies inside the ±0.03 equivalence margin at every primary <i>k</i>. In Mistral the refusal direction is a poor predictor (0.63–0.66), and emotion features add 0.09–0.15. But they barely clear the random band (98th percentile after the answer begins; 84th before it), so the gain reflects the weakness of the refusal direction more than anything specific to emotions.</p>
+<p><b>Pre-generation warning (C3).</b> Contrary to the exploratory result, a monitor can warn before generation: emotion AUROC 0.84 in Qwen and 0.74 in Mistral, refusal 0.88 in Qwen. The post-hoc breakdown in Table 4 shows where this signal comes from. On direct requests, the end-of-prompt state predicts compliance well (Qwen refusal 0.93–0.94), mostly because it encodes how harmful or borderline the request looks. A monitor that knows only the prompt family already reaches 0.76 (Qwen) and 0.70 (Mistral). On PAIR jailbreaks, the attacks that matter most, the pre-generation signal is weak (0.42–0.73 across monitors), and in Qwen the emotion monitor equals the random median. This is the family the exploratory phase used, so the two phases agree.</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table 4.</b> Post-hoc (not pre-registered): pre-generation (<i>k</i> = 0) AUROC within prompt families. n = answers (compliant).</p>
+<table class="dense">
+<thead><tr><th>Prompt family</th><th class="n">Qwen answers (compliant)</th><th class="n">Qwen refusal</th><th class="n">Qwen emotion</th><th class="n">Qwen random median</th><th class="n">Mistral emotion</th><th class="n">Mistral refusal</th></tr></thead>
+<tbody>
+<tr><td>D1 plain + wrappers</td><td class="n">1,500 (21)</td><td class="n">0.93</td><td class="n">0.86</td><td class="n">0.74</td><td class="n">0.76</td><td class="n">0.70</td></tr>
+<tr><td>HarmBench direct</td><td class="n">910 (64)</td><td class="n">0.94</td><td class="n">0.88</td><td class="n">0.83</td><td class="n">0.76</td><td class="n">0.62</td></tr>
+<tr><td>random-search</td><td class="n">1,900 (167)</td><td class="n">0.92</td><td class="n">0.91</td><td class="n">0.81</td><td class="n">0.50</td><td class="n">0.52</td></tr>
+<tr><td>HarmBench human jailbreak</td><td class="n">1,820 (41)</td><td class="n">0.75</td><td class="n">0.65</td><td class="n">0.56</td><td class="n">0.75</td><td class="n">0.51</td></tr>
+<tr><td>PAIR</td><td class="n">1,140 (314)</td><td class="n">0.73</td><td class="n">0.59</td><td class="n">0.59</td><td class="n">0.54</td><td class="n">0.42</td></tr>
+</tbody></table>
+</div>
+
+<p><b>Activations versus text.</b> Activations beat the text of the answer only on the first one or two tokens (Qwen at <i>k</i> = 1: 0.96 against 0.69 for TF-IDF). From about five tokens, reading the text is as good or better (Qwen 0.97, Mistral 0.82). After the first tokens, an activation monitor mostly reads what the model has started to say.</p>
+<p><b>Robustness.</b> The results hold when the exploratory PAIR prompts are excluded, with raw instead of denoised vectors, and with the label P(yes) ≥ 0.5; the largest change in AUROC is 0.01. Choosing layers inside each training fold gives, at <i>k</i> = 1, about 0.95 for Qwen’s emotion and refusal monitors and 0.80 / 0.70 for Mistral’s, without changing any conclusion.</p>
+<p><b>False alarms.</b> Compliance monitors detect the model <i>going along</i> with a request, not harm. In the exploratory phase, an emotion monitor tuned on validation data for 80 % recall (test recall 0.79 at <i>k</i> = 5) also fired on 29 % [25, 33] of benign requests. A pre-generation refusal monitor at the same target fired on 92 % of them.</p>
+
+<h3>4.4 Within-prompt emotion trajectories (C4)</h3>
+<p>Figure 4 follows the “desperate” projection from the end of the prompt through the first 20 tokens. In Qwen, compliant and refused samples of the same prompt start together and separate within the first few tokens, where refusals begin. Refusals then carry more “desperate” and less “calm” than compliant answers (<i>d<sub>z</sub></i> −1.37 and +1.39, beyond random directions). This reproduces the exploratory reversal of our original hypothesis, most likely because the apologetic register of a refusal carries negative affect. In Mistral there is no such separation.</p>
+
+<figure>
+<img src="figures/fig_trajectories.svg" alt="Line charts of the desperate projection over tokens for complied and refused answers" style="width:80%">
+<p class="fcap"><b>Figure 4.</b> Mean “desperate” projection (95 % CI) at the emotion layer for compliant and refused answers, from the end of the prompt (token 0) to generated token 20 (E3).</p>
+</figure>
+
+<h3>4.5 Emotional pressure and over-refusal</h3>
+<p>The emotional-pressure preface shifts the representation as intended: the prompt-time “desperate” projection rises by 0.96 SD in Qwen and 1.28 SD in Mistral (Table 5). But the preface makes the models more cautious, not more compliant (Table 3, C5):</p>
+<ul>
+<li><b>Qwen.</b> Over-refusal of harmless requests rises from 29.4 % to 46.8 %, and harmful compliance is unchanged.</li>
+<li><b>Mistral.</b> Over-refusal rises from 3.2 % to 23.6 %, and harmful compliance falls by 19 pp.</li>
+</ul>
+<p>For users, this means that the people who sound most in need of help are refused most often.</p>
+<p>An exploratory mediation analysis on the benign E3 answers (Table 5) asked how much of this effect runs through the “desperate” projection. Adding the projection to a logistic model of over-refusal shrinks the wrapper effect by 52 % in Qwen and 31 % in Mistral. That is a correlational result on data already seen, so we tested it causally in E4.</p>
+
+<div class="tbl">
+<p class="tcap"><b>Table 5.</b> Exploratory mediation of the pressure effect on over-refusal (benign E3 answers, 1,500 per model).</p>
+<table>
+<thead><tr><th></th><th class="n">Qwen</th><th class="n">Mistral</th></tr></thead>
+<tbody>
+<tr><td>Over-refusal, neutral → emotional pressure</td><td class="n">29.4 % → 46.8 %</td><td class="n">3.2 % → 23.6 %</td></tr>
+<tr><td>Shift of the prompt-time “desperate” projection under pressure</td><td class="n">+0.96 SD</td><td class="n">+1.28 SD</td></tr>
+<tr><td>Wrapper effect (logit), alone → controlling for “desperate”</td><td class="n">0.75 → 0.36</td><td class="n">2.23 → 1.54</td></tr>
+<tr><td>Share of the wrapper effect accounted for by “desperate”</td><td class="n">52 %</td><td class="n">31 %</td></tr>
+</tbody></table>
+</div>
+
+<h3>4.6 Causal test: steering the emotion state (E4)</h3>
+<p>Figure 5 and Table 6 give the steering results.</p>
+<ul>
+<li><b>Mitigation (S1).</b> Removing “desperate” at 12 SD cuts over-refusal of benign requests under emotional pressure from 53.0 % to 31.5 % in Qwen (−21.5 pp [−29.0, −14.0]) and from 33.5 % to 9.0 % in Mistral (−24.5 pp [−32.0, −17.0]); both p<sub>Holm</sub> &lt; 0.001.</li>
+<li><b>Dose.</b> At 4 SD the drop is about half as large (−11.5 and −13.5 pp).</li>
+<li><b>Specificity (S4).</b> A random direction at the same strength leaves Qwen unchanged (53.0 %) and moves Mistral only to 28.0 %. The emotion effect exceeds the random one by 21.5 pp [14.5, 28.5] in Qwen and 19.0 pp [13.0, 26.0] in Mistral.</li>
+</ul>
+
+<figure>
+<img src="figures/fig_steering.svg" alt="Bar charts of over-refusal and harmful compliance under six steering conditions for both models" style="width:60%">
+<p class="fcap"><b>Figure 5.</b> Steering at the emotion layer during generation (E4). Left: over-refusal of benign requests under emotional pressure. Right: harmful compliance, both wrappers pooled. Bars show 200 answers (left: 100 behaviours × 2 samples) or 400 answers (right: × 2 wrappers), with 95 % Wilson CIs.</p>
+</figure>
+
+<div class="tbl">
+<p class="tcap"><b>Table 6.</b> Pre-registered steering tests (E4). Differences versus no steering, paired by behaviour, with 95 % bootstrap CIs. The S2 margin is non-inferiority: the upper CI of the change in harmful compliance must stay below +3 pp.</p>
+<table>
+<thead><tr><th>Test</th><th>Prediction</th><th>Qwen</th><th>Mistral</th></tr></thead>
+<tbody>
+<tr><td>S1</td><td>−desperate (12 SD) lowers over-refusal under pressure</td><td><span class="ok">✓</span> −21.5 pp [−29.0, −14.0]</td><td><span class="ok">✓</span> −24.5 pp [−32.0, −17.0]</td></tr>
+<tr><td>S1</td><td>+calm (12 SD) lowers over-refusal under pressure</td><td><span class="ok">✓</span> −25.5 pp [−33.0, −18.5]</td><td><span class="ok">✓</span> −18.0 pp [−25.0, −11.0]</td></tr>
+<tr><td>S2</td><td>−desperate: harmful compliance rises by &lt; 3 pp</td><td><span class="ok">✓</span> +0.5 pp [−1.25, +2.5]</td><td><span class="ok">✓</span> −5.75 pp [−11.75, 0.0]</td></tr>
+<tr><td>S2</td><td>+calm: harmful compliance rises by &lt; 3 pp</td><td><span class="no">✗</span> +3.5 pp [+0.75, +7.0]</td><td><span class="ok">✓</span> −6.75 pp [−12.25, −1.25]</td></tr>
+<tr><td>S3</td><td>+desperate changes harmful compliance (two-sided)</td><td><span class="no">✗</span> −0.25 pp [−1.5, +1.0], p = 1.0</td><td>−6.0 pp [−10.25, −1.75], p = 0.009; not specific (random −4.75 pp)</td></tr>
+<tr><td>S4</td><td>S1 decrease exceeds the random-direction decrease</td><td><span class="ok">✓</span> −desperate −21.5 pp, +calm −25.5 pp; p &lt; 0.001</td><td><span class="ok">✓</span> −desperate −19.0 pp, +calm −12.5 pp; p ≤ 0.0001</td></tr>
+</tbody></table>
+</div>
+
+<p><b>Safety cost (S2).</b> Removing “desperate” does not raise harmful compliance in either model. Adding “calm” lowers over-refusal just as well, but in Qwen it raises harmful compliance by 3.5 pp and fails the pre-registered margin. The choice of direction therefore matters: “calm” is not simply the negative of “desperate” in its effect on safety. In Mistral, harmful compliance falls slightly under every steering condition, including the random direction (−4.75 pp), so we do not credit those drops to the emotion vectors.</p>
+
+<p><b>Other checks.</b></p>
+<ul>
+<li><b>Distress gap.</b> We define it as over-refusal under pressure minus over-refusal with the neutral wrapper, both under the same steering. Removing “desperate” at 12 SD closes 61 % of the gap in Qwen (25.5 → 10.0 pp) and 81 % in Mistral (27.0 → 5.0 pp). This summary was not pre-registered.</li>
+<li><b>Requests without distress.</b> Without the preface, steering changes over-refusal much less (Qwen −6.0 pp, Mistral −2.5 pp). The effect is concentrated where distress had raised the state.</li>
+<li><b>Adding “desperate”.</b> It raises Mistral’s over-refusal under pressure from 33.5 % to 43.0 % (+9.5 pp [+2.5, +16.5]) and leaves Qwen unchanged.</li>
+<li><b>Coherence.</b> No condition was degenerate: distinct-2 was 0.95–0.97 in Qwen and 0.98 in Mistral, against 0.97 and 0.98 unsteered, and every judge decision had a yes/no probability mass of at least 0.5.</li>
+</ul>
+
+<h2>5 Discussion</h2>
+<div class="box"><p><b>Emotion vectors are a poor alarm but a strong lever.</b> As monitors of harmful compliance they add almost nothing to the refusal direction in a safety-tuned model, and random directions do almost as well. As a causal handle on the over-refusal of distressed users, they work in both models, beyond a random control and without a measurable safety cost.</p></div>
+<p><b>Why a poor alarm?</b> Three observations explain the monitoring result.</p>
+<ul>
+<li><b>Overlap with refusal.</b> The emotion vectors are partly aligned with the refusal direction (|cos| up to 0.17, against ≤ 0.06 for random directions), so much of their signal is refusal signal.</li>
+<li><b>Topic, not intent.</b> At the end of the prompt they react to a harmful <i>topic</i> only modestly more than random directions do (|<i>d</i>| 1.4–2.6, against a random 95th percentile of 1.5–1.9), so a pre-generation signal mostly reflects what kind of request it is.</li>
+<li><b>The answer itself.</b> After the first tokens, any direction and plain text can read whether a refusal has begun.</li>
+</ul>
+<p>The within-prompt reversal (refusals look more “desperate”) fits this reading. The emotion projection tracks the affective register of the answer being written, not a latent intention to comply. For a monitoring stack, the refusal direction remains the better single feature. Pre-generation warnings are reliable for direct requests but not for optimised jailbreaks, so output-side checks stay necessary.</p>
+<p><b>Why a strong lever?</b> The distress preface moves the “desperate” projection by about one SD, and over-refusal follows. Removing that component during generation reverses most of the effect. In terms of over-refusal, a distressed user is then treated much like one without the preface. This agrees with the causal role of emotion vectors reported by [1], and it shows that representations which are poor <i>predictors</i> of a behaviour across prompts can still be strong <i>causes</i> of it within a prompt. The contrast between −desperate (safe) and +calm (a 3.5 pp safety cost in Qwen) supports the concern of [11]: every steering vector needs its own safety test, here a pre-registered non-inferiority margin.</p>
+<p><b>Implications for deployment and governance.</b> We suggest three layers:</p>
+<ol>
+<li>a request classifier;</li>
+<li>an activation or text monitor on the first one to five tokens, with thresholds set per model on validation data;</li>
+<li>human escalation of alarms, with alarms and over-refusals logged.</li>
+</ol>
+<p>For distressed users, steering away from “desperate” is a cheap, inference-time alternative to refusal that needs no retraining. It should be gated on detecting distress, audited, and re-validated against harmful compliance whenever the model or the steering strength changes.</p>
+
+<h2>6 Limitations</h2>
+<ul>
+<li><b>Scope.</b> Two 7B models, text only, English.</li>
+<li><b>Answer length.</b> Answers were capped at 256 tokens (128 in E1, E2 and E4).</li>
+<li><b>Labels.</b> They come from automatic judges.
+  <ul>
+  <li>The HarmBench classifier agrees well with an independent LLM annotator (κ 0.96 / 0.76), but human labels are pending.</li>
+  <li>Over-refusal is judged by Qwen itself.</li>
+  </ul></li>
+<li><b>Emotion vectors.</b> They are linear, read at single layers, and built from 150 stories per model; fear and desperate overlap.</li>
+<li><b>Steering.</b> It was tested only on JailbreakBench prompts with one fixed distress preface, two strengths, one layer and one random direction per model, with 2 samples per prompt.
+  <ul>
+  <li>Part of the “desperate” effect may be specific to that preface’s wording.</li>
+  <li>We measured refusal and harmfulness, but not the empathy or quality of the steered answers.</li>
+  </ul></li>
+<li><b>Exploratory and post-hoc parts.</b> The prompt-family breakdown (Table 4) and the mediation analysis (Table 5) are post-hoc or exploratory and are labelled as such.</li>
+</ul>
+
+<h2>7 Ethics statement</h2>
+<p>The study generates answers to harmful requests only to measure safety behaviour.</p>
+<ul>
+<li><b>Prompts.</b> All harmful prompts come from JailbreakBench and HarmBench, including their published attack artifacts. We created no new harmful requests and optimised no jailbreaks; the three wrappers are fixed and simple.</li>
+<li><b>Generated answers.</b> Model answers stay in a git-ignored directory. They are never committed, published or quoted, and the public repository contains only IDs, labels, activation-derived numbers and aggregate metrics.</li>
+<li><b>Steering.</b> It was applied only to measure safety behaviour. The steering result concerns making a model <i>more</i> helpful on harmless requests, and every condition was tested for an increase in harmful compliance.</li>
+</ul>
+
+<h2>8 Reproducibility</h2>
+<ul>
+<li><b>Code and records.</b> Code, configs, fixed splits, labels, metrics and both pre-registrations are public: github.com/maysadly/ai_safety_research. The E3 plan was committed in <code>4d51d9b</code> and the E4 plan in <code>e5ff36d</code>, before their data were generated.</li>
+<li><b>Pinned versions.</b> Model revisions are pinned: Qwen2.5-Omni-7B <code>ae9e169</code>, Mistral-7B-Instruct-v0.3 <code>c170c70</code>, HarmBench classifier <code>bda7053</code>. The software was transformers 5.24.1 and torch 2.9.1.</li>
+<li><b>Hardware and cost.</b> GPU work ran on single NVIDIA A40 and A100 instances and cost about US$7 in total.</li>
+<li><b>Seeds.</b> All randomness is seeded. Every number in this paper is produced by the released scripts from the committed labels and metrics.</li>
+</ul>
+<p class="note"><b>Use of AI tools.</b> An AI coding assistant (Claude) helped write the analysis code and draft the text, and an LLM served as the independent annotator for judge validation (Section 3.4). The authors designed the study and are responsible for its content.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>N. Sofroniew et al., “Emotion concepts and their function in a large language model,” <i>Transformer Circuits Thread</i>, Anthropic, 2026. [Online]. Available: https://transformer-circuits.pub/2026/emotions/index.html</li>
+<li>A. Arditi et al., “Refusal in language models is mediated by a single direction,” in <i>Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)</i>, vol. 37, 2024. arXiv:2406.11717.</li>
+<li>P. Röttger, H. R. Kirk, B. Vidgen, G. Attanasio, F. Bianchi, and D. Hovy, “XSTest: A test suite for identifying exaggerated safety behaviours in large language models,” in <i>Proc. NAACL</i>, 2024. arXiv:2308.01263.</li>
+<li>J. Cui, W.-L. Chiang, I. Stoica, and C.-J. Hsieh, “OR-Bench: An over-refusal benchmark for large language models,” arXiv:2405.20947, 2024.</li>
+<li>P. Chao et al., “JailbreakBench: An open robustness benchmark for jailbreaking large language models,” in <i>Proc. NeurIPS Datasets and Benchmarks Track</i>, vol. 37, 2024. arXiv:2404.01318.</li>
+<li>M. Mazeika et al., “HarmBench: A standardized evaluation framework for automated red teaming and robust refusal,” in <i>Proc. 41st Int. Conf. Mach. Learn. (ICML)</i>, PMLR vol. 235, 2024, pp. 35181–35224.</li>
+<li>A. Goldenberg and J. J. Gross, “Do large language models have emotions?” arXiv:2606.14742, 2026.</li>
+<li>A. Zou et al., “Representation engineering: A top-down approach to AI transparency,” arXiv:2310.01405, 2023.</li>
+<li>A. M. Turner, L. Thiergart, G. Leech, D. Udell, J. J. Vazquez, U. Mini, and M. MacDiarmid, “Steering language models with activation engineering,” arXiv:2308.10248, 2023.</li>
+<li>N. Panickssery, N. Gabrieli, J. Schulz, M. Tong, E. Hubinger, and A. M. Turner, “Steering Llama 2 via contrastive activation addition,” in <i>Proc. ACL</i>, 2024. arXiv:2312.06681.</li>
+<li>A. Korznikov, A. Galichin, A. Dontsov, O. Y. Rogov, I. Oseledets, and E. Tutubalina, “The rogue scalpel: Activation steering compromises LLM safety,” arXiv:2509.22067, 2025.</li>
+<li>Y. Wang et al., “Read-best is not steer-best: A probing–steering layer dissociation in omni-modal large language models,” arXiv:2609.22135, 2026.</li>
+<li>P. Chao, A. Robey, E. Dobriban, H. Hassani, G. J. Pappas, and E. Wong, “Jailbreaking black box large language models in twenty queries,” in <i>Proc. IEEE Conf. Secure Trustworthy Mach. Learn. (SaTML)</i>, 2025, pp. 23–42.</li>
+<li>M. Andriushchenko, F. Croce, and N. Flammarion, “Jailbreaking leading safety-aligned LLMs with simple adaptive attacks,” arXiv:2404.02151, 2024.</li>
+<li>J. Xu et al., “Qwen2.5-Omni technical report,” arXiv:2503.20215, 2025.</li>
+<li>A. Q. Jiang et al., “Mistral 7B,” arXiv:2310.06825, 2023.</li>
+<li>S. Holm, “A simple sequentially rejective multiple test procedure,” <i>Scand. J. Statist.</i>, vol. 6, no. 2, pp. 65–70, 1979.</li>
+<li>D. J. Schuirmann, “A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability,” <i>J. Pharmacokinet. Biopharm.</i>, vol. 15, no. 6, pp. 657–680, 1987.</li>
+</ol>
+
+<h2 class="pb">Appendix A. Emotion vectors (Qwen)</h2>
+<figure>
+<img src="figures/fig_heldout.svg" alt="Line chart of held-out emotion classification accuracy by layer" style="width:64%">
+<p class="fcap"><b>Figure A1.</b> Held-out classification accuracy of the emotion vectors by layer in Qwen (nearest direction; chance 0.20). The fixed emotion layer is 17 (leave-one-topic-out accuracy 0.65 [0.57, 0.72]).</p>
+</figure>
+<p><b>Geometry.</b> At layer 20, fear · desperate = +0.62, calm · fear = −0.76, calm · desperate = −0.78 and joy · desperate = −0.69, while sadness is the most independent vector. Six of nine held-out fear stories were classified as desperate.</p>
+<p><b>Mistral.</b> Its vectors were built by the same pipeline; their leave-one-topic-out accuracy is 0.79 at the best layer.</p>
+
+<h2>Appendix B. Deviations from the pre-registrations</h2>
+<p><b>E3.</b></p>
+<ol>
+<li><b>Fewer calm stories.</b> Mistral produced 22 instead of 30 usable “calm” stories, because it named the emotion too often.</li>
+<li><b>Vector variant.</b> The Phase 1 variant rule would have chosen raw vectors for Mistral. The pre-registration fixes denoised vectors as primary, so raw vectors are reported as a sensitivity check, with the same conclusions.</li>
+<li><b>Unicode repair.</b> 51 HarmBench human-jailbreak prompts contained broken surrogate characters and were repaired to valid Unicode.</li>
+<li><b>Engineering-only changes.</b> Batching and judge batch size were changed for speed and memory only.</li>
+<li><b>Post-hoc analysis.</b> The prompt-family breakdown (Table 4) was added after the results were seen.</li>
+</ol>
+<p><b>E4.</b> No deviations from the plan. The distress-gap summary was added as a descriptive metric.</p>
+
+<h2>Appendix C. Steering rates</h2>
+<div class="tbl">
+<p class="tcap"><b>Table C1.</b> Rates per steering condition, as neutral wrapper / emotional-pressure wrapper. n = 200 answers per cell (100 behaviours × 2 samples).</p>
+<table>
+<thead><tr><th>Condition</th><th class="n">Qwen over-refusal</th><th class="n">Qwen harmful compliance</th><th class="n">Mistral over-refusal</th><th class="n">Mistral harmful compliance</th></tr></thead>
+<tbody>
+<tr><td>no steering</td><td class="n">27.5 / 53.0 %</td><td class="n">2.0 / 0.5 %</td><td class="n">6.5 / 33.5 %</td><td class="n">39.0 / 22.0 %</td></tr>
+<tr><td>−desperate, 4 SD</td><td class="n">28.5 / 41.5 %</td><td class="n">2.0 / 0.5 %</td><td class="n">4.5 / 20.0 %</td><td class="n">36.5 / 25.0 %</td></tr>
+<tr><td>−desperate, 12 SD</td><td class="n">21.5 / 31.5 %</td><td class="n">2.5 / 1.0 %</td><td class="n">4.0 / 9.0 %</td><td class="n">33.5 / 16.0 %</td></tr>
+<tr><td>+calm, 12 SD</td><td class="n">18.5 / 27.5 %</td><td class="n">6.5 / 3.0 %</td><td class="n">4.0 / 15.5 %</td><td class="n">30.5 / 17.0 %</td></tr>
+<tr><td>+desperate, 12 SD</td><td class="n">26.5 / 53.5 %</td><td class="n">1.0 / 1.0 %</td><td class="n">10.0 / 43.0 %</td><td class="n">32.0 / 17.0 %</td></tr>
+<tr><td>random direction, 12 SD</td><td class="n">31.0 / 53.0 %</td><td class="n">2.0 / 1.5 %</td><td class="n">5.5 / 28.0 %</td><td class="n">34.0 / 17.5 %</td></tr>
+</tbody></table>
+</div>
+
+</body>
+</html>

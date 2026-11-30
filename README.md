@@ -18,6 +18,7 @@ We test whether internal emotion representations ("emotion vectors") in **Qwen2.
 In short, a poor alarm but a strong lever.
 
 Full results: [`results/summary.md`](results/summary.md), [`results/phase5_report.md`](results/phase5_report.md), [`results/phase6_report.md`](results/phase6_report.md).
+Paper: [`paper/paper.pdf`](paper/paper.pdf) (source `paper/paper.html`, export `python paper/export_paper.py`).
 Posters: **A1 landscape (final)** [`poster/a1/poster_A1_landscape.pdf`](poster/a1/poster_A1_landscape.pdf); v1 A0 portrait (exploratory phases) [`poster/poster.pdf`](poster/poster.pdf).
 Presentation scripts: [`poster/presentation_script.md`](poster/presentation_script.md) (A1), [`poster/presentation_script_v1.md`](poster/presentation_script_v1.md) (v1).
 
